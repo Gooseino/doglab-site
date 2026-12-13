@@ -12,7 +12,8 @@ const realm = document.querySelector('.after');
 const html = document.documentElement;
 const mobile = matchMedia('(max-width:750px)');
 const chapters = document.querySelector('.chapter-nav');
-const comparison = document.querySelector('.groom-case');
+const gallery = document.querySelector('#gallery');
+const galleryHeadings = [...gallery.querySelectorAll('h2,h3,.case-pagination,.pair-zoom,.case-actions,.film-count')];
 const quickBook = document.querySelector('.quick-book');
 const chapterLinks = [...chapters.querySelectorAll('a')];
 const sections = chapterLinks.map(a => document.querySelector(a.getAttribute('href')));
@@ -55,12 +56,17 @@ function updateWorld() {
   const pos=sections.map(el=>el.getBoundingClientRect());
   const contactsTop=contacts.getBoundingClientRect().top;
   const line=Math.min(innerHeight*.32,180);
-  chapters.hidden=pos[0].top>line || contactsTop<line;
+  const box=gallery.getBoundingClientRect();
+  const coversHeading=mobile.matches && box.top<70 && box.bottom>0 && galleryHeadings.some(el=>{
+    const rect=el.getBoundingClientRect();
+    return rect.top<66 && rect.bottom>0;
+  });
+  chapters.hidden=pos[0].top>line || contactsTop<line || coversHeading;
   let active=pos[2].top<=line?2:pos[1].top<=line?1:0;
   chapterLinks.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
   chapters.dataset.world=active===2?'green':'blue';
-  const compareBox=comparison?.getBoundingClientRect();
-  const overControls=compareBox && compareBox.top<innerHeight && compareBox.bottom>innerHeight-100;
+  // Keep the entire gallery free of floating controls, including the album scrubber.
+  const overControls=box.top<innerHeight && box.bottom>innerHeight-110;
   quickBook.hidden=!mobile.matches || pos[0].bottom>0 || contactsTop<=innerHeight || overControls;
 }
 function schedule(){if(!pending){pending=true;requestAnimationFrame(updateWorld);}}

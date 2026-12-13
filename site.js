@@ -2,10 +2,17 @@
 const buttons = [...document.querySelectorAll('[data-index]')];
 const panels = [...document.querySelectorAll('.panel')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const booking=document.querySelector('.price-end a');
+function updateBooking(panel){
+  booking.href=panel.dataset.contact;
+  booking.textContent=panel.dataset.action+' ↗';
+}
 let selected = 0;
+updateBooking(panels[0]);
 function select(index, direction) {
   const next = (index + panels.length) % panels.length;
   if (next === selected) return;
+  const panelIndex=selected;
   const before = slider.offsetHeight;
   panels[selected].hidden = true;
   panels[next].hidden = false;
@@ -21,6 +28,12 @@ function select(index, direction) {
     });
   }
   selected = next;
+  updateBooking(panels[next]);
+  if(direction){
+    if(!panels.some(panel=>'#'+panel.id===location.hash))
+      history.replaceState({...history.state,category:panelIndex},'');
+    history.pushState({category:next},'', '#'+panels[next].id);
+  }
 }
 buttons.forEach((button, i) => button.onclick = () => select(i, Math.sign(i - selected)));
 document.querySelector('.prev').onclick = () => select(selected - 1, -1);
@@ -64,7 +77,7 @@ function revealRoute(hash) {
   select(idx, 0);
   return wasHidden;
 }
-ribbon.addEventListener('click', event => {
+document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (link && !event.defaultPrevented && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey)
     revealRoute(link.hash);
@@ -75,6 +88,9 @@ function restoreRoute() {
     if (location.hash === hash) document.getElementById(hash.slice(1))?.scrollIntoView({block:'start', behavior:'instant'});
   });
 }
+addEventListener('popstate',event=>{
+  if(Number.isInteger(event.state?.category))select(event.state.category,0);
+});
 addEventListener('hashchange',restoreRoute);
 addEventListener('pageshow',restoreRoute);
 restoreRoute();
@@ -101,15 +117,4 @@ if ('ResizeObserver' in window) {
 } else { addEventListener('resize',fitRibbon); }
 if (document.fonts) document.fonts.ready.then(fitRibbon);
 
-/* Choosing the training programme reveals its existing price panel before the anchor scroll. */
-document.querySelectorAll('[data-open-category]').forEach(link => {
-  link.addEventListener('click', event => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
-    const index = Number(link.dataset.openCategory);
-    if (Number.isInteger(index) && panels[index]) {
-      select(index, Math.sign(index - selected));
-      buttons[index].focus({preventScroll:true});
-    }
-  });
-});
 })();

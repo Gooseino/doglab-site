@@ -146,19 +146,6 @@
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(gate);
   reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
 
-  const frame=$('.compare-frame'),range=$('.compare-range');
-  let demo;
-  function endDemo(){frame.dataset.touched='true';demo?.cancel();}
-  ['pointerdown','input','focusin'].forEach(event=>frame.addEventListener(event,endDemo));
-  all('[data-pair-step],.pair-zoom').forEach(el=>el.addEventListener('click',endDemo));
-  const observer=new IntersectionObserver(([entry])=>{
-    if(!entry.isIntersecting)return;
-    observer.disconnect();
-    if(still() || frame.dataset.touched || !CSS.registerProperty)return;
-    CSS.registerProperty({name:'--split',syntax:'<percentage>',inherits:true,initialValue:'50%'});
-    demo=frame.animate([50,34,64,Number(range.value)].map(n=>({'--split':n+'%'})),{duration:1250,easing:'ease-in-out'});
-  },{threshold:.45});
-  observer.observe(frame);
   const strip=$('.album .film'), counter=document.createElement('output');
   counter.className='film-count';counter.setAttribute('aria-label','Перейти к фотографии');
   const scrub=document.createElement('input');
@@ -286,14 +273,15 @@
   });
 
 
-  // Telegram opens a draft. The visitor chooses whether to send it.
+  // Open the relevant messenger with a draft. The visitor chooses whether to send it.
   all('.panel .row').forEach(row=>{
     const name=row.querySelector('.rate-name').textContent.trim();
     const book=document.createElement('a');
     book.className='rate-book';
-    book.href=$('.book').href+'?text='+encodeURIComponent('Здравствуйте! Интересует «'+name+'». Подскажите, пожалуйста, подробности.');
-    book.setAttribute('aria-label','Уточнить в Telegram — '+name);
+    book.href=row.closest('.panel').dataset.contact+'?text='+encodeURIComponent('Здравствуйте! Интересует «'+name+'». Подскажите, пожалуйста, подробности.');
+    book.setAttribute('aria-label','Уточнить в '+(book.hostname==='wa.me'?'WhatsApp':'Telegram')+' — '+name);
     book.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 11 21 4l-4 16-6-5-3 3v-5l8-6-10 5Z"/></svg>';
+    if(book.hostname==='wa.me')book.querySelector('path').setAttribute('d','M21 11a9 9 0 0 1-13 8l-5 2 1.5-5A9 9 0 1 1 21 11Z M8 11h8');
     row.append(book);
   });
   // Short, opt-in feedback. Never start an audio context on page load.

@@ -15,7 +15,13 @@
     const size=()=>{const r=box.getBoundingClientRect(),width=Math.max(r.width,r.height*1.5);frame.style.width=width+'px';frame.style.height=width*2/3+'px';};
     if('ResizeObserver' in window)new ResizeObserver(size).observe(box);else addEventListener('resize',size,{passive:true});size();
   }
-  const wanted=()=>visible&&!reduce.matches&&!document.hidden&&root.dataset.manualPause!=='true';
+  // Let the still image paint before requesting the multi-megabyte loop.
+  let ready=false;
+  poster.decode().catch(()=>{}).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    ready=true;
+    sync();
+  })));
+  const wanted=()=>ready&&!navigator.connection?.saveData&&visible&&!reduce.matches&&!document.hidden&&root.dataset.manualPause!=='true';
   const fallback=()=>{unsupported=true;box.classList.remove('has-film');box.classList.add('simple-flow');};
   function sync(){
     if(!wanted()){if(!video.paused)video.pause();return;}
