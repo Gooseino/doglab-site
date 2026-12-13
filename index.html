@@ -12,7 +12,7 @@
 <meta property="og:image:height" content="1024">
 <meta property="og:image:alt" content="Талисман ДогЛаб с расчёской на фоне синего портала">
 <link rel="preload" as="image" href="assets/hero-fluid-still.webp" fetchpriority="high">
-<link rel="icon" href="logo.webp"><link rel="stylesheet" href="fonts/faces.css?v=17"><link rel="stylesheet" href="style.css?v=17"><link rel="stylesheet" href="lab.css?v=17"><link rel="stylesheet" href="field.css?v=26"><link rel="stylesheet" href="orbit.css?v=17"><link rel="stylesheet" href="portal-play.css?v=20"><link rel="stylesheet" href="training-disc.css?v=19"><link rel="stylesheet" href="hero-fluid.css?v=17"><link rel="stylesheet" href="portal-buttons.css?v=17"><link rel="stylesheet" href="motion.css?v=30"><noscript><style>
+<link rel="icon" href="logo.webp"><link rel="stylesheet" href="fonts/faces.css?v=17"><link rel="stylesheet" href="style.css?v=17"><link rel="stylesheet" href="lab.css?v=17"><link rel="stylesheet" href="field.css?v=26"><link rel="stylesheet" href="orbit.css?v=17"><link rel="stylesheet" href="portal-play.css?v=20"><link rel="stylesheet" href="training-disc.css?v=19"><link rel="stylesheet" href="hero-fluid.css?v=17"><link rel="stylesheet" href="portal-buttons.css?v=17"><link rel="stylesheet" href="motion.css?v=31"><noscript><style>
 /* Fragment destinations remain real, readable sections without the filter script. */
 #services .panel[hidden]{display:block!important}
 #services .panel + .panel{margin-top:3rem}
@@ -179,10 +179,31 @@
  </div>
  <div class="case-display"><div class="pair-holder" id="pair-holder">
   <div class="compare-frame" id="compare-frame">
+   <div class="portal-window">
    <img class="compare-img" id="pair-after" loading="lazy" decoding="async" width="750" height="821" alt="">
    <div class="compare-before"><img class="compare-img" id="pair-before" loading="lazy" decoding="async" width="750" height="821" alt=""></div>
    <div class="compare-line" aria-hidden="true"><span>‹ ›</span></div>
    <span class="pair-tag tag-before" aria-hidden="true">До</span><span class="pair-tag tag-after" aria-hidden="true">После</span>
+   </div>
+   <svg class="portal-rim" aria-hidden="true" viewBox="0 0 400 500" preserveAspectRatio="none" fill="none">
+    <defs>
+     <linearGradient id="rim-color" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#eaff86"/><stop offset=".28" stop-color="#68ed39"/><stop offset=".56" stop-color="#00b887"/><stop offset=".8" stop-color="#a1ff39"/><stop offset="1" stop-color="#f8ff95"/>
+     </linearGradient>
+     <path id="rim-track" pathLength="1000" d="M80 0H320A80 80 0 0 1 400 80V420A80 80 0 0 1 320 500H80A80 80 0 0 1 0 420V80A80 80 0 0 1 80 0Z"/>
+     <g id="rim-wave">
+      <path fill="url(#rim-color)" d="M-1 214C-17 172 6 115-10 91C-5 101-3 100-3 90C-2 2 44-10 127-6C156-5 182-14 208-9C165-9 163 6 96 3C-18-1 17 111-1 214Z"/>
+      <path fill="#dfff82" d="M-5 71Q-3-7 99-2Q9-1-5 71M5 33Q17 5 54-7Q13 1 5 33"/>
+      <path fill="#79ed48" d="M-2 398C-22 360 6 319-9 262C9 285-5 348-2 398M232-5C284-15 339 8 372-2Q349 8 308 1Z"/>
+      <path stroke="#baff66" stroke-width="2.5" stroke-linecap="round" d="M-9 187Q-11 166-8 150M-7 367L-7 377M19 4L29-2M137-10L143-11"/>
+     </g>
+    </defs>
+    <use href="#rim-track" stroke="#034e37" stroke-width="13"/>
+    <use href="#rim-track" stroke="url(#rim-color)" stroke-width="9"/>
+    <use href="#rim-wave"/><use href="#rim-wave" transform="rotate(180 200 250)"/>
+    <use href="#rim-track" stroke="#e5ffac" stroke-width="2"/>
+    <use class="rim-current" href="#rim-track" stroke="white" stroke-width="3" stroke-linecap="round" stroke-dasharray="80 16 6 147 36 215"/>
+   </svg>
    <input type="range" class="compare-range" id="pair-range" min="0" max="100" step="1" value="50" aria-label="Доля фотографии до груминга" aria-describedby="compare-hint" aria-valuetext="До 50%, после 50%">
   </div>
  </div><button type="button" class="pair-zoom" aria-haspopup="dialog" hidden>Увеличить <svg class="out-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.3 12.7 12.8 3.2M5.2 3.2h7.6v7.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -212,5 +233,5 @@
 </dialog>
 <script src="site.js?v=30"></script>
 <script src="portal-scroll.js?v=30"></script>
-<script src="grooming.js?v=30"></script>
+<script src="grooming.js?v=31"></script>
 <script src="training-gallery.js?v=19"></script><script src="portal-play.js?v=20"></script><script src="hero-fluid.js?v=30"></script><script src="motion.js?v=30"></script><script src="portal-buttons.js?v=17"></script><script src="pack.js?v=26"></script></body></html>

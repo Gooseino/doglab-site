@@ -38,18 +38,31 @@ const pairs=[
 let pair=0;
 function split(){
  const n=Number(range.value);
- frame.style.setProperty('--split',n+'%');
+ // Centre the aperture as either portrait reaches its maximum crop width.
+ const [,before,after]=pairs[pair];
+ const halfWidth=([,,width,,reference])=>50*width/reference;
+ const leftHalf=halfWidth(before),rightHalf=halfWidth(after);
+ const inset=Math.max(0,n/2-leftHalf,(100-n)/2-rightHalf);
+ const divider=n+Math.max(0,(100-n)/2-rightHalf)-Math.max(0,n/2-leftHalf);
+ frame.style.setProperty('--left',inset+'%');
+ frame.style.setProperty('--right',inset+'%');
+ frame.style.setProperty('--split',divider+'%');
+ function position(image,side,half,pan,mirror){
+  const center=Math.max(side-half,Math.min(inset+half,50-(100-side)*pan));
+  image.style.setProperty('--center',(mirror?100-center:center)+'%');
+ }
+ position(beforeImage,divider,leftHalf,before[5],false);
+ position(afterImage,100-divider,rightHalf,after[5],true);
  frame.querySelector('.tag-before').hidden=n<25;
  frame.querySelector('.tag-after').hidden=n>65;
  range.setAttribute('aria-valuetext','До '+n+'%, после '+(100-n)+'%');
 }
-function crop(image,src,[x,y,w,h,windowWidth,pan]){
+function crop(image,src,[x,y,w,h,windowWidth]){
  image.style.setProperty('--photo-x',x);
  image.style.setProperty('--photo-y',y);
  image.style.setProperty('--photo-w',w);
  image.style.setProperty('--photo-h',h);
  image.style.setProperty('--window',windowWidth);
- image.style.setProperty('--pan',pan);
  image.src=src;
 }
 function showPair(){
@@ -67,19 +80,25 @@ let opening, entered=false, revision=0;
 function stopOpening(){
  entered=true;
  revision++;
- opening?.cancel();
+ cancelAnimationFrame(opening);
+ frame.style.removeProperty('--open-x');
+ frame.style.removeProperty('--open-y');
 }
 async function openPortal(duration){
  stopOpening();
- if(reduced.matches || document.documentElement.dataset.manualPause==='true' || !frame.animate)return;
+ if(reduced.matches || document.documentElement.dataset.manualPause==='true')return;
  const request=revision;
  try { await Promise.all([beforeImage.decode(),afterImage.decode()]); } catch { return; }
  if(request!==revision || !holder.contains(frame))return;
- opening=frame.animate([
-  {clipPath:'inset(43% 47% round 50%)'},
-  {clipPath:'inset(6% 20% round 48%)',offset:.55},
-  {clipPath:'inset(0% 0% round 12px)'}
- ],{duration,easing:'cubic-bezier(.22,.7,.25,1)'});
+ const start=performance.now();
+ function reveal(now){
+  const t=Math.min(1,Math.max(0,(now-start)/duration));
+  const ease=t*t*(3-2*t);
+  frame.style.setProperty('--open-x',44*(1-ease)+'%');
+  frame.style.setProperty('--open-y',40*Math.pow(1-ease,2)+'%');
+  if(t<1)opening=requestAnimationFrame(reveal);
+ }
+ reveal(start);
 }
 if('IntersectionObserver' in window){
  const observer=new IntersectionObserver(([entry])=>{

@@ -160,24 +160,39 @@ body footer {
 .world .after .gallerygrid figure a {padding:0}
 .world .after .gallerygrid figcaption {padding:6px 0 0}
 .world .after .groom-case {overflow:visible}
-/* Keep the original crop intact. The vortex fills only the unused margins. */
-.compare-frame,.compare-before {
- background:linear-gradient(#04253755,#06372855),url("assets/portal-organic.webp") center / 132% 128% no-repeat,radial-gradient(ellipse,#061a2b 40%,#106153 62%,#042734 74%);
+/* The moving rim is a sibling of the clipped photographs. */
+.compare-frame,.compare-frame:focus-within {
+ background:transparent;overflow:visible;outline:none;border-radius:0;box-shadow:none;
+ --left:0%;--right:0%;--open-x:0%;--open-y:0%;
+ --west:calc(var(--left) + var(--open-x));--east:calc(var(--right) + var(--open-x));
 }
-.world .after .compare-frame:not(:focus-within),#pair-viewer .compare-frame:not(:focus-within) {
- outline:2px solid #b6fc91;
- box-shadow:0 0 0 5px #0e493e,0 0 0 6px #67efd699,0 0 24px #64ffac77;
+.portal-window {
+ position:absolute;inset:0;
+ clip-path:inset(var(--open-y) var(--east) var(--open-y) var(--west) round 20% / 16%);
 }
-.compare-frame::after {
- content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
- box-shadow:inset 0 0 10px #78ffdb66;
+.compare-before {background:transparent}
+.portal-window .compare-img {left:calc(var(--center) - 100% * (var(--photo-x) + var(--photo-w) / 2) / var(--window))}
+.portal-rim {
+ position:absolute;pointer-events:none;overflow:visible;left:var(--west);top:var(--open-y);
+ width:calc(100% - var(--west) - var(--east));height:calc(100% - 2 * var(--open-y));
+ filter:drop-shadow(0 0 5px #93ff49aa) drop-shadow(0 0 12px #00e59366);
 }
+.compare-frame:focus-within .portal-rim {filter:drop-shadow(0 0 3px white) drop-shadow(0 0 10px #a5ff49)}
+.portal-window .tag-before {left:calc(var(--left) + 10%);top:6%}
+.portal-window .tag-after {right:calc(var(--right) + 10%);top:6%}
+@keyframes rim-flow {to{stroke-dashoffset:-500}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-manual-pause="true"]) .rim-current {animation:rim-flow 7s linear infinite}
+}
+.compare-frame .compare-line span {top:81%}
+.pair-holder .pair-zoom,.case-display .pair-zoom {margin-top:22px}
+.pair-enlarged .compare-frame {width:min(92%,clamp(492px,61svh,560px));margin-block:14px}
 .compare-frame .compare-line {width:100%;left:0;background:none;box-shadow:none;transform:none}
 .compare-frame .compare-line::before {
  content:"";position:absolute;inset-block:0;left:var(--split);width:2px;
  transform:translateX(-1px);background:#efffdb;box-shadow:0 0 3px #163421;
 }
-.compare-frame .compare-line span {left:clamp(29px,var(--split),calc(100% - 29px))}
+.compare-frame .compare-line span {left:clamp(calc(var(--left) + 31px),var(--split),calc(100% - var(--right) - 31px))}
 .world .after .visit-address:hover {box-shadow:none}
 .world .after .arrival-photo img {object-fit:cover;border-radius:12px}
 .world .after .visit-address h3 {text-wrap:balance;line-height:1.2}
