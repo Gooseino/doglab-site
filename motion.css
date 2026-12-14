@@ -190,7 +190,7 @@ body footer {
 .groom-case h3 {font:800 clamp(30px,4vw,56px)/1.1 var(--lab-display);letter-spacing:-.055em;margin:0 0 24px}
 .groom-services {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,34px)}
 .groom-services img {width:100%;display:block;aspect-ratio:5/4;object-fit:cover;object-position:50% 32%;border-radius:24px}
-.groom-services article:nth-child(2) img {object-position:50% 70%}
+.groom-services article:nth-child(2) img {object-position:50% 0}
 .groom-services h4 {margin:16px 0 8px;font:750 clamp(20px,2vw,30px)/1.2 var(--lab-display);letter-spacing:-.04em;color:#d4ff97}
 .groom-services p {margin:0;color:#f1f8ec;line-height:1.45}
 .groom-case .case-actions {margin-top:24px}
