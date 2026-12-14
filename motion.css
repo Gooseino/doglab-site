@@ -212,3 +212,8 @@ body footer {
  .club-filters:not([hidden]) {display:grid;grid-template-columns:1fr 1fr}
  .club-filters button {padding:8px;font-size:.94rem}
 }
+
+#team {width:min(92%,960px);margin:clamp(36px,5vw,76px) auto 0;scroll-margin-top:36px}
+.team-art {display:block;cursor:zoom-in;border-radius:clamp(14px,2vw,26px);box-shadow:0 0 0 1px #5be6ff52,0 14px 54px #008dce21}
+.team-art img {display:block;width:100%;height:auto;border-radius:inherit}
+.team-art:focus-visible {outline:3px solid #c9fa87;outline-offset:6px}
