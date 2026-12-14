@@ -55,7 +55,8 @@ const photos=[...document.querySelectorAll('#club-photos figure')];
 const previewCount=6;
 let group='all';
 function showClub(expanded){
-  document.querySelector('.track-title').hidden=group!=='treadmill';
+  document.querySelector('#treadmill').hidden=group!=='all' && group!=='treadmill';
+  document.querySelector('#club-photos').hidden=group==='treadmill';
   let count=0;
   photos.forEach(photo=>{
     const matches=group==='all'||group===photo.dataset.group;
@@ -65,13 +66,27 @@ function showClub(expanded){
   galleryButtons.forEach(button=>button.setAttribute('aria-pressed',String(group===button.dataset.group)));
   more.hidden=count<=previewCount;
   more.setAttribute('aria-expanded',String(expanded));
-  more.textContent=expanded?'Свернуть галерею':'Все фотографии ('+count+')';
+  more.textContent=expanded?'Свернуть галерею':'Показать ещё '+(count-previewCount);
 }
 galleryFilters.hidden=false;
-galleryButtons.forEach(button=>button.addEventListener('click',()=>{
-  group=button.dataset.group;
+function selectGroup(value){
+  group=value;
   showClub(false);
+}
+galleryButtons.forEach(button=>button.addEventListener('click',()=>{
+  selectGroup(button.dataset.group);
+  if(location.hash!=='#'+button.id)history.pushState(null,'','#'+button.id);
 }));
+function clubRoute(hash){
+  const button=galleryButtons.find(item=>hash==='#'+item.id);
+  if(button)selectGroup(button.dataset.group);
+  else if(hash==='#club'||hash==='#gallery'||hash==='#treadmill')selectGroup('all');
+}
+document.querySelector('.gallery-links').addEventListener('click',event=>{
+  const link=event.target.closest('a');
+  if(link&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)clubRoute(link.hash);
+});
+addEventListener('hashchange',()=>clubRoute(location.hash));
 more.onclick=()=>{
   const opening=more.getAttribute('aria-expanded')!=='true';
   const next=photos.find(photo=>photo.hidden&&(group==='all'||group===photo.dataset.group));
@@ -80,6 +95,7 @@ more.onclick=()=>{
   else if(next)next.querySelector('a').focus({preventScroll:true});
 };
 showClub(false);
+clubRoute(location.hash);
 document.querySelectorAll('.album').forEach(album => {
   const strip = album.querySelector('.film');
   album.querySelectorAll('button').forEach((button, i) => button.onclick = () => {
