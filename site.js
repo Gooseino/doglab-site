@@ -49,14 +49,36 @@ slider.addEventListener('touchend', e => {
   origin = null;
 }, {passive:true});
 const more = document.querySelector('#more');
-const extras = document.querySelectorAll('.more');
-function expand(show) {
-  extras.forEach(photo => photo.hidden = !show);
-  more.setAttribute('aria-expanded', String(show));
-  more.textContent = show ? 'Свернуть галерею' : 'Все фотографии (10)';
+const galleryFilters=document.querySelector('.club-filters');
+const galleryButtons=[...galleryFilters.querySelectorAll('button')];
+const photos=[...document.querySelectorAll('#club-photos figure')];
+const previewCount=6;
+let group='all';
+function showClub(expanded){
+  let count=0;
+  photos.forEach(photo=>{
+    const matches=group==='all'||group===photo.dataset.group;
+    if(matches)count++;
+    photo.hidden=!matches||(!expanded&&count>previewCount);
+  });
+  galleryButtons.forEach(button=>button.setAttribute('aria-pressed',String(group===button.dataset.group)));
+  more.hidden=count<=previewCount;
+  more.setAttribute('aria-expanded',String(expanded));
+  more.textContent=expanded?'Свернуть галерею':'Все фотографии ('+count+')';
 }
-expand(false);
-more.onclick = () => expand(more.getAttribute('aria-expanded') !== 'true');
+galleryFilters.hidden=false;
+galleryButtons.forEach(button=>button.addEventListener('click',()=>{
+  group=button.dataset.group;
+  showClub(false);
+}));
+more.onclick=()=>{
+  const opening=more.getAttribute('aria-expanded')!=='true';
+  const next=photos.find(photo=>photo.hidden&&(group==='all'||group===photo.dataset.group));
+  showClub(opening);
+  if(!opening)galleryFilters.scrollIntoView({block:'start'});
+  else if(next)next.querySelector('a').focus({preventScroll:true});
+};
+showClub(false);
 document.querySelectorAll('.album').forEach(album => {
   const strip = album.querySelector('.film');
   album.querySelectorAll('button').forEach((button, i) => button.onclick = () => {

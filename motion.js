@@ -313,7 +313,7 @@
   }
   document.addEventListener('gear-impact',()=>chime('gear'));
   document.addEventListener('click',e=>{
-    if(e.target.closest('.film a,.gallerygrid a,.orbit-shot,.viewer-nav,.pair-zoom'))chime('photo');
+    if(e.target.closest('.film a,.gallerygrid a,.orbit-shot,.viewer-nav'))chime('photo');
     else if(e.target.closest('.portal-action'))chime('button');
   });
 })();

@@ -32,49 +32,6 @@ html{scroll-padding-top:72px}
 .after>.content{position:relative;z-index:1}
 .gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,34px)}
 .gallery-heading h2{margin-bottom:0}
-.groom-case{margin:0 0 clamp(32px,5vw,68px);display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.1fr);align-items:stretch;overflow:hidden;border:1px solid #58876b;border-radius:clamp(17px,2vw,28px);background:linear-gradient(132deg,#102f25f5,#123c2ef0);box-shadow:0 24px 58px -40px #001c0f}
-.case-copy{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:start;padding:clamp(24px,4vw,60px)}
-.case-copy h3{margin:1rem 0 .85rem;font:800 clamp(38px,4.35vw,76px)/1.06 var(--lab-display);letter-spacing:-.07em}
-.case-copy h3 i{font:400 1.15em/.72 var(--lab-hand);color:#c3ef79}
-.case-copy #compare-hint{max-width:26ch;color:#e4efe8;font-size:clamp(1.02rem,1.4vw,1.25rem);line-height:1.4;text-wrap:pretty}
-.case-note{max-width:28ch;margin:.7rem 0 0;color:#bdd2c4;font-size:.81rem}
-.case-pagination{display:flex;align-items:center;gap:12px;margin:clamp(25px,3vw,45px) 0 0}
-.case-pagination button,.pair-zoom,.pair-dialog-top button{border:1px solid #739a78;background:#123d2e;color:#efffd9;min-width:44px;min-height:44px;border-radius:50px;padding:8px 12px}
-.case-pagination button{font-size:18px}
-.case-pagination button:is(:hover,:focus-visible),.pair-zoom:is(:hover,:focus-visible){background:#b7ef72;color:#142d20}
-.case-count{font:650 .78rem/1.2 var(--lab-sans);font-variant-numeric:tabular-nums;white-space:nowrap;color:#d4edcb}
-.case-display{position:relative;display:grid;align-content:center;justify-items:center;padding:clamp(17px,2vw,29px);border-left:1px solid #4d7459;background:repeating-linear-gradient(0deg,#10382500 0px 27px,#83b16a18 28px),repeating-linear-gradient(90deg,#10382500 0px 27px,#83b16a18 28px),radial-gradient(ellipse at 52% 38%,#3f6847,#18422f 70%)}
-/* Keep the 4:5 crop and the text column in place: the extra photo height
-   uses the existing space above and below the right-hand comparison. */
-@media(min-width:751px){
- .case-display{--photo-grow:clamp(0px,23vw - 167px,132px);
-  margin-block:calc(-.70 * var(--photo-grow)) calc(-.55 * var(--photo-grow))}
-}
-.pair-holder{width:min(100%,calc(356px + var(--photo-grow,0px)));padding:0 6px}
-.compare-frame{position:relative;isolation:isolate;overflow:hidden;--split:50%;width:100%;aspect-ratio:4/5;outline:1px solid #89ac83;border-radius:12px;background:#0d2f23;box-shadow:0 7px 25px #05251c88}
-.compare-frame:focus-within{outline:3px solid #d6ff9e;outline-offset:4px}
-.compare-before,.compare-range{position:absolute;inset:0;width:100%;height:100%}
-/* Keep each portrait centred in its visible part of the frame. The two
-   unmodified photographs sit on the same plain mat, without a blurred copy. */
-.compare-frame,.compare-before{background:#0d2f23}
-.compare-before{clip-path:inset(0 calc(100% - var(--split)) 0 0);overflow:hidden}
-.compare-img{position:absolute;display:block;pointer-events:none;user-select:none;max-width:none;height:auto;
- width:calc(100% * 750 / var(--window));
- left:calc(50% + (var(--split) - var(--edge,0%)) * var(--pan) - 100% * (var(--photo-x) + var(--photo-w) / 2) / var(--window));
- top:50%;transform:translateY(calc(-100% * (var(--photo-y) + var(--photo-h) / 2) / 821));
- clip-path:inset(calc(100% * var(--photo-y) / 821) calc(100% * (750 - var(--photo-x) - var(--photo-w)) / 750)
-   calc(100% * (821 - var(--photo-y) - var(--photo-h)) / 821) calc(100% * var(--photo-x) / 750) round 5px)}
-#pair-before{--edge:100%}
-.compare-line{pointer-events:none;position:absolute;inset-block:0;left:var(--split);width:2px;background:#efffdb;box-shadow:0 0 3px #163421;transform:translateX(-1px)}
-.compare-line span{display:grid;place-items:center;position:absolute;top:88%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#c9fa87;color:#193e24;font:700 1.3rem/1 Arial;letter-spacing:.02em;border:2px solid #f1ffdd;box-shadow:0 2px 8px #122c2188}
-.pair-tag{position:absolute;top:10px;padding:4px 10px 5px;border-radius:20px;pointer-events:none;font:650 .72rem/1.15 var(--lab-sans);color:white;background:#122e24dc;border:1px solid #ccedbd80}
-.tag-before{left:10px}.tag-after{right:10px}
-.compare-range{margin:0;appearance:none;-webkit-appearance:none;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:4}
-.compare-range::-webkit-slider-runnable-track{height:100%;background:transparent}
-.compare-range::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%;background:transparent}
-.compare-range::-moz-range-track{height:100%;background:transparent}
-.compare-range::-moz-range-thumb{width:1px;height:100%;border:0;background:transparent}
-.pair-zoom{margin:10px 0 -3px;font-size:.8rem;min-height:40px}
 .after .album{background:#123a2ce6;border:1px solid #4b745b;border-radius:20px;padding:clamp(14px,2vw,25px)}
 .after .film a{background:#123829;border-radius:14px}
 .after .film img{border:1px solid #4e7756;border-radius:14px;aspect-ratio:820/675;object-fit:contain}
@@ -93,14 +50,6 @@ footer strong,footer a:hover{color:#bdf16f}footer a{color:#ddf0c8;display:inline
 .chapter-nav[data-world="green"] a[aria-current]{background:#c8f58f;color:#183522}
 .chapter-nav a:hover,.chapter-nav a:focus-visible{color:white;background:#264b53}
 .quick-book{display:none}
-#pair-viewer{padding:0;margin:auto;max-height:96svh;width:min(98vw,612px);max-width:none;border:1px solid #688b71;border-radius:18px;background:#123629;color:#edfbe6}
-#pair-viewer:not([open]){display:none}#pair-viewer::backdrop{background:#04120fed}
-.pair-dialog-inner{padding:clamp(12px,2vw,22px) clamp(8px,2vw,22px)}.pair-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.pair-dialog-top .pair-original{color:#d3eda4}
-.pair-dialog-top button{font-size:.84rem}.pair-enlarged{display:grid;justify-items:center}
-.pair-enlarged .compare-frame{width:min(100%,clamp(492px,61svh,560px))}
-.pair-plate{display:block;width:min(100%,61svh);height:auto;border-radius:12px}
-.pair-enlarged [hidden]{display:none}
 #photo-viewer[data-world="blue"]{background:#082338;border-color:#527f98}
 #photo-viewer[data-world="blue"] .viewer-image{background:#061a2b}
 #photo-viewer[data-world="blue"] :is(.viewer-close,.viewer-nav button){background:#13394d;color:#dcf4ff;border-color:#55829a}
@@ -111,17 +60,12 @@ footer strong,footer a:hover{color:#bdf16f}footer a{color:#ddf0c8;display:inline
  .realm-vortex{width:185vw;min-width:540px;right:-78vw;top:2%;opacity:.27}
  .rg-collar{left:-3%;width:96px}.rg-lead{right:-2%;width:79px}.rg-lead2{left:-4%;bottom:7%}.rg-collar2{bottom:8%}
  .gallery-heading{margin-bottom:15px;align-items:flex-start;gap:10px}.gallery-heading h2{max-width:100%;font-size:clamp(34px,8.5vw,51px)}
- .groom-case{grid-template-columns:1fr}.case-copy{padding:19px 19px 15px}
- .case-copy h3{margin:.5rem 0 .45rem;font-size:clamp(32px,8vw,48px)}
- .case-copy #compare-hint{font-size:.97rem;max-width:35ch}.case-note{font-size:.76rem;margin-top:.4rem;max-width:40ch}
- .case-pagination{margin:14px 0 0;gap:13px}.case-display{border-left:0;border-top:1px solid #42664f;padding:12px 14px}
- .pair-holder{width:min(100%,440px);padding:0}
 .after .album-head h3{max-width:13ch}
  .footer-inner{width:90%}.chapter-nav a{min-height:38px;font-size:.77rem}
  .quick-book:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:8px;position:fixed;z-index:5;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));min-height:46px;padding:10px 16px;border:1px solid #d9ffb3;border-radius:50px;color:#112d1d;background:#c4f58a;box-shadow:0 4px 16px #041e1a77;font:750 .9rem/1 var(--lab-sans)}
  body.viewer-open .quick-book,body.viewer-open .chapter-nav{visibility:hidden}
 }
-@media(max-width:350px){.chapter-nav a{padding:5px 9px}.poster-intro{max-width:99%}.case-pagination{gap:9px}}
+@media(max-width:350px){.chapter-nav a{padding:5px 9px}.poster-intro{max-width:99%}}
 @media(max-height:520px) and (min-width:600px){.portal-art{width:min(58svh,72vw);top:40%}.portal-guide{bottom:8px}}
 @media(prefers-reduced-motion:no-preference){
  .organic-ink{animation:ink-breathe 8s ease-in-out infinite alternate paused}
@@ -225,4 +169,4 @@ footer strong,footer a:hover{color:#bdf16f}footer a{color:#ddf0c8;display:inline
 @media(max-width:750px) and (prefers-reduced-motion:reduce){.gallery-heading .gear-pocket{display:none}.gear-pocket svg{animation:none}}
 /* A real vector, not a font-dependent northeast arrow glyph. */
 .out-arrow{display:inline-block;width:.92em;height:.92em;vertical-align:-.08em;flex:none}
-.look-closer,.pair-zoom{display:inline-flex;align-items:center;gap:.32em}
+.look-closer{display:inline-flex;align-items:center;gap:.32em}

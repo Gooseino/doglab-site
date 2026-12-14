@@ -13,7 +13,7 @@ const html = document.documentElement;
 const mobile = matchMedia('(max-width:750px)');
 const chapters = document.querySelector('.chapter-nav');
 const gallery = document.querySelector('#gallery');
-const galleryHeadings = [...gallery.querySelectorAll('h2,h3,.case-pagination,.pair-zoom,.case-actions,.film-count')];
+const galleryHeadings = [...gallery.querySelectorAll('h2,h3,.club-filters,.case-actions,.film-count')];
 const quickBook = document.querySelector('.quick-book');
 const chapterLinks = [...chapters.querySelectorAll('a')];
 const sections = chapterLinks.map(a => document.querySelector(a.getAttribute('href')));
