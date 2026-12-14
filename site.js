@@ -55,6 +55,7 @@ const photos=[...document.querySelectorAll('#club-photos figure')];
 const previewCount=6;
 let group='all';
 function showClub(expanded){
+  document.querySelector('.track-title').hidden=group!=='treadmill';
   let count=0;
   photos.forEach(photo=>{
     const matches=group==='all'||group===photo.dataset.group;
