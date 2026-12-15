@@ -38,3 +38,12 @@
   }
 }
 @keyframes signal {0%{opacity:.95}75%,100%{opacity:0;inset:-20px}}
+
+/* Keep the original screenshot artwork near its native resolution. */
+.last-call .pack-stage {max-width:780px;padding-top:clamp(57px,7vw,80px);margin-top:24px}
+#contacts .last-call .primary {top:0;translate:-50% 0}
+.last-call .crew {position:relative;z-index:1;pointer-events:none;mask-image:linear-gradient(black 93%,transparent)}
+@media(max-width:750px){
+  .last-call .pack-stage {padding-top:47px}
+  .last-call .crew {width:111.11%;margin-inline:-5.555%}
+}
