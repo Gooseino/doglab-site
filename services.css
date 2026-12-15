@@ -1,0 +1,41 @@
+header .call {gap:6px;margin-right:-26px}
+@media(max-width:1050px){
+  header .bar {gap:8px}
+  header .call {margin-right:0}
+  header .book {padding-inline:10px}
+  #main-nav {gap:14px}
+}
+@media(max-width:930px) and (min-width:751px), (max-width:350px){
+  header .call span {display:none}
+  header .call {width:40px;padding:0}
+}
+@media(max-width:750px){
+  header .brand-lockup small {display:none}
+  header .bar {gap:5px}
+  header .call svg {display:none}
+}
+@media(max-width:350px){
+  header .call svg {display:block}
+}
+.care .saving,.ask-price,.extras summary,.extras dd {color:var(--cyan);font-weight:700}
+.extras {border-block:1px solid var(--line)}
+.extras summary {cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:15px 0;font-size:1.1rem}
+.extras summary::-webkit-details-marker {display:none}
+.extras summary::after {content:"+";font:400 26px/1 var(--lab-sans)}
+.extras[open] summary::after {content:"−"}
+.extra-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 4%;padding:10px 0 24px}
+.extra-grid h4 {margin:0 0 10px;line-height:1.35}
+.extra-grid p,.extra-grid small,#breed-status {color:var(--soft);font-size:.9rem;font-weight:400}
+.extra-grid dl {margin:0}
+.extra-grid dl div {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.extra-grid dd {margin:0;text-align:right;white-space:nowrap}
+.extra-grid small {display:block}
+#category-0 .breed-title {margin:32px 0 8px;font-size:clamp(20px,3vw,30px)}
+.breed-search:not([hidden]) {display:flex;align-items:center;gap:10px;color:var(--cyan);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:18px 0 12px;background:#10293e}
+.breed-search:focus-within {border-color:var(--cyan)}
+.breed-search input {flex:1;min-width:0;background:none;color:white;border:0;outline:none;font:400 16px/1.4 var(--lab-sans);height:50px;color-scheme:dark}
+.breed-search input::placeholder {color:#b4cad8;font-size:clamp(13px,3.3vw,16px)}
+#breed-status:not(:empty) {margin:10px 0}
+#breeds .row[hidden] {display:none}
+.ask-price {font-size:14px}
+main {overflow-x:clip}
