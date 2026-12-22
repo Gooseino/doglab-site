@@ -1,0 +1,37 @@
+/* One section per room: large continuous strips instead of separate thumbnail cells. */
+#club-photos .club-album{
+  grid-column:1/-1;min-width:0;
+  background:rgba(13,42,29,.68);border:1px solid rgba(146,204,120,.35);border-radius:18px;
+  padding:clamp(12px,2.1vw,22px);overflow:hidden;
+}
+#club-photos .club-album-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 0 14px;
+  font-size:clamp(18px,2.4vw,27px);line-height:1.2;
+}
+.club-album-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.club-album-controls button{
+  display:grid;place-items:center;width:44px;height:44px;padding:0;
+  font:30px/1 Arial,sans-serif;border:1px solid #6b9f62;border-radius:12px;background:#193f2e;color:#efffd9;cursor:pointer
+}
+.club-album-controls button:disabled{opacity:.42;cursor:default}
+.club-album-strip{
+  display:flex;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+  overscroll-behavior-inline:contain;scrollbar-color:#77ab56 transparent;scrollbar-width:thin;padding:0 0 10px;
+}
+#club-photos .club-album-strip a{
+  flex:0 0 min(82%,340px);min-width:0;scroll-snap-align:start;
+  display:block;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0d211a
+}
+#club-photos .club-album-strip img{
+  display:block;width:100%;aspect-ratio:3/4;object-fit:contain;object-position:center;
+  border-radius:14px;
+}
+#club-photos .club-training-photo img{object-position:center 65%}
+@media(min-width:900px){
+  #club-groom-strip a{flex-basis:min(46%,340px)}
+}
+@media(max-width:600px){
+  #club-photos .club-album{padding:10px}
+  .club-album-strip{gap:10px}
+  #club-photos .club-album-strip a{flex-basis:82%}
+}

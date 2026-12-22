@@ -52,7 +52,7 @@ const more = document.querySelector('#more');
 const galleryFilters=document.querySelector('.club-filters');
 const galleryButtons=[...galleryFilters.querySelectorAll('button')];
 const photos=[...document.querySelectorAll('#club-photos figure')];
-const previewCount=6;
+const previewCount=10;
 let group='all';
 function showClub(expanded){
   document.querySelector('#treadmill').hidden=group!=='all' && group!=='treadmill';
@@ -96,6 +96,25 @@ more.onclick=()=>{
 };
 showClub(false);
 clubRoute(location.hash);
+document.querySelectorAll('.club-album').forEach(album => {
+  const strip = album.querySelector('.club-album-strip');
+  const prev = album.querySelector('.club-album-prev');
+  const next = album.querySelector('.club-album-next');
+  const update = () => {
+    prev.disabled = strip.scrollLeft <= 1;
+    next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;
+  };
+  const page = direction => strip.scrollBy({
+    left: direction * (strip.firstElementChild.getBoundingClientRect().width + (parseFloat(getComputedStyle(strip).columnGap) || 0)),
+    behavior: reduced.matches || document.documentElement.dataset.manualPause === 'true' ? 'instant' : 'smooth'
+  });
+  prev.addEventListener('click', () => page(-1));
+  next.addEventListener('click', () => page(1));
+  strip.addEventListener('scroll', update, {passive:true});
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(strip);
+  addEventListener('resize', update, {passive:true});
+  requestAnimationFrame(update);
+});
 document.querySelectorAll('.album').forEach(album => {
   const strip = album.querySelector('.film');
   album.querySelectorAll('button').forEach((button, i) => button.onclick = () => {
