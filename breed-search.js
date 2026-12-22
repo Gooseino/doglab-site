@@ -1,27 +1,64 @@
 (() => {
   const box = document.querySelector('.breed-search');
   const input = box.querySelector('input');
+  const clear = document.querySelector('.clear-search');
   const status = document.querySelector('#breed-status');
-  const normalize = value => value.toLowerCase().replace(/ё/g, 'е').replace(/[^а-яa-z0-9]+/g, ' ').trim();
-  const breeds = [...document.querySelectorAll('#breeds .row')].map(row => {
-    const name = normalize(row.querySelector('.rate-name').textContent.replace(/^Груминг /, ''));
-    return {row, name, compact: name.replaceAll(' ', '')};
-  });
+  const results = document.querySelector('#price-results');
+  const services = document.querySelector('#services');
+  const normalize = value => value.toLowerCase().replace(/ё/g,'е').replace(/гриффон/g,'грифон')
+    .replace(/когти/g,'когтей').replace(/ошейники/g,'ошейник').replace(/котики/g,'кошки')
+    .replace(/[^а-яa-z0-9]+/g,' ').trim();
+  const groups = [];
+  function index(title, selector, keywords = '', layout = 'prices') {
+    const entries = [...document.querySelectorAll(selector)].map(node => {
+      const text = normalize([title, keywords, node.innerText || node.textContent].join(' '));
+      return {node, text, compact:text.replaceAll(' ','')};
+    });
+    groups.push({title, entries, layout});
+  }
+  index('Комплексный уход и гигиена', '#breeds .row', 'груминг');
+  index('Тримминг', '#trim .row', 'груминг стриппинг');
+  index('Дополнительные услуги', '.extra-grid section', 'груминг допуслуги', 'extra-grid');
+  index('Дрессировка', '#category-1 .row');
+  index('Программы дрессировки', '.programs .courses li', '', 'courses');
+  index('Амуниция Gripalle', '.gear-list .product', 'грипалле', 'gear-list');
+
+  index('Занятия в центре', '.gallery-links a[href="#treadmill"]', 'беговые дорожки реабилитация', 'track-link');
 
   function filter() {
     const query = normalize(input.value);
     const words = query.split(' ');
     const compact = words.join('');
+    results.replaceChildren();
+    results.hidden = !query;
+    clear.hidden = !input.value;
+    services.classList.toggle('searching', !!query);
     let count = 0;
-    for (const breed of breeds) {
-      const match = breed.compact.includes(compact) || words.every(word => breed.name.includes(word));
-      breed.row.hidden = !match;
-      if (match) count++;
+    if (query) for (const {title, entries, layout} of groups) {
+      const matches = entries.filter(({text,compact:joined}) =>
+        joined.includes(compact) || words.every(word => text.includes(word) || joined.includes(word)));
+      if (!matches.length) continue;
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      const list = document.createElement(layout === 'courses' ? 'ul' : 'div');
+      list.className = layout;
+      matches.forEach(({node}) => list.append(node.cloneNode(true)));
+      results.append(heading,list);
+      count += matches.length;
     }
     status.textContent = !query ? '' : count ? 'Найдено: ' + count :
-      'Такой породы в списке нет. Проверьте название или уточните цену у мастера в Telegram.';
+      'Совпадений нет. Попробуйте часть названия или сбросьте поиск.';
   }
+  function reset() {
+    input.value = '';
+    filter();
+  }
+  clear.onclick = () => { reset(); input.focus(); };
   input.addEventListener('input', filter);
+  document.addEventListener('click', e => {
+    if (input.value && e.target.closest('a[href^="#category-"],a[href="#services"]')) reset();
+  }, true);
+  window.addEventListener('hashchange', reset);
   window.addEventListener('pageshow', filter);
   box.hidden = false;
   filter();

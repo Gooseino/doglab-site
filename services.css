@@ -39,3 +39,36 @@ header .call {gap:6px;margin-right:-26px}
 #breeds .row[hidden] {display:none}
 .ask-price {font-size:14px}
 main {overflow-x:clip}
+
+.price-tools {display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px}
+.price-tools .breed-search {min-width:0;margin:20px 0 0}
+.clear-search {color:var(--cyan);margin-top:20px;padding:8px;font-size:14px}
+#breed-status {grid-column:1/-1}
+#services.searching :is(.filters,.slider,.price-end),.clear-search[hidden] {display:none}
+#price-results h3 {margin:24px 0 12px;font-size:20px}
+#price-results .row {grid-template-columns:minmax(0,1fr) max-content 40px;gap:8px}
+.care-intro {display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
+.first-visit {display:grid;gap:8px;padding:22px;border-radius:22px;background:linear-gradient(135deg,#affff8,var(--cyan));color:#03223a;line-height:1.32;font-weight:700}
+.first-visit strong {font-size:44px;line-height:1;letter-spacing:-.05em}
+.extras>p,.product p {color:var(--soft);margin:0 0 16px}
+.hygiene {color:#b4eddf;font-size:13px;white-space:nowrap}
+.gear-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+.product {padding:14px;border:1px solid var(--line);border-radius:22px;background:#082238;min-width:0}
+.poster-link {display:block;cursor:zoom-in}
+.poster-link img {display:block;width:100%;aspect-ratio:1200/1312;object-fit:contain;border-radius:12px}
+.product h4 {font-size:19px;margin:16px 0 5px}
+.product p,.product .row {font-size:14px}
+.product .row {border-top:1px solid var(--line);border-bottom:0;gap:7px;padding:10px 0}
+#services .rate-name {overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:850px) {
+  .care-intro {display:block}
+  .first-visit {display:flex;align-items:center;gap:16px;padding:14px;margin-bottom:16px;font-size:14px}
+  .first-visit strong {font-size:32px}
+  #price-results .row {font-size:13px}
+  .hygiene {font-size:11px}
+  .price-tools {display:block;position:relative}
+  .clear-search {margin:4px 0 0;padding:4px 0}
+}
+
+.track-link a {color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+.price-tools .clear-search {padding-inline:14px}

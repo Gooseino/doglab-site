@@ -222,11 +222,11 @@ if(viewer && typeof viewer.showModal==='function'){
     if(!primaryClick(event))return;
     event.preventDefault();openView(link,trainingPhotos,i,'blue');
   }));
-  document.querySelectorAll('.film,.gallerygrid,.arrival-photo').forEach(album=>{
+  document.querySelectorAll('.film,.gallerygrid,.arrival-photo,.gear-list,#price-results').forEach(album=>{
     album.addEventListener('click',event=>{
       const link=event.target.closest('a[href]');
       if(!link||!album.contains(link)||!link.querySelector('img')||!primaryClick(event))return;
-      const links=[...album.querySelectorAll('a[href]')].filter(a=>!a.closest('[hidden]'));
+      const links=[...album.querySelectorAll('a[href]')].filter(a=>a.querySelector('img') && !a.closest('[hidden]'));
       const i=links.indexOf(link);if(i<0)return;
       event.preventDefault();openView(link,links.map(photoFrom),i,'green');
     });
