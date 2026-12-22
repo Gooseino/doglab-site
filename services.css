@@ -57,6 +57,7 @@ main {overflow-x:clip}
 .product {padding:14px;border:1px solid var(--line);border-radius:22px;background:#082238;min-width:0}
 .poster-link {display:block;cursor:zoom-in}
 .poster-link img {display:block;width:100%;aspect-ratio:1200/1312;object-fit:contain;border-radius:12px}
+.poster-link img[src^="assets/doglab-gear/"] {height:auto;aspect-ratio:auto}
 .product h4 {font-size:19px;margin:16px 0 5px}
 .product p,.product .row {font-size:14px}
 .product .row {border-top:1px solid var(--line);border-bottom:0;gap:7px;padding:10px 0}
