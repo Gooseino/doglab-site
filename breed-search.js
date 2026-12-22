@@ -42,7 +42,8 @@
   index('Дополнительные услуги', '.extra-grid section', 'груминг допуслуги', 'extra-grid');
   index('Дрессировка', '#category-1 .row');
   index('Программы дрессировки', '.programs .courses li', '', 'courses');
-  index('Амуниция Gripalle', '.gear-list .product', 'грипалле', 'gear-list');
+  index('Амуниция ДогЛаб', '.doglab-gear-list .product', 'дрессировка', 'gear-list');
+  index('Амуниция Gripalle', '.gripalle-gear-list .product', 'грипалле', 'gear-list');
 
   index('Занятия в центре', '.gallery-links a[href="#treadmill"]', 'беговые дорожки реабилитация', 'track-link');
 

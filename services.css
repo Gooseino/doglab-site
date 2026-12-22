@@ -52,6 +52,7 @@ main {overflow-x:clip}
 .first-visit strong {font-size:44px;line-height:1;letter-spacing:-.05em}
 .extras>p,.product p {color:var(--soft);margin:0 0 16px}
 .hygiene {color:#b4eddf;font-size:13px;white-space:nowrap}
+#category-2 .gear-heading {margin-top:32px}
 .gear-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
 .product {padding:14px;border:1px solid var(--line);border-radius:22px;background:#082238;min-width:0}
 .poster-link {display:block;cursor:zoom-in}
