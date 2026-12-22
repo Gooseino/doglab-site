@@ -52,7 +52,7 @@ const more = document.querySelector('#more');
 const galleryFilters=document.querySelector('.club-filters');
 const galleryButtons=[...galleryFilters.querySelectorAll('button')];
 const photos=[...document.querySelectorAll('#club-photos figure')];
-const previewCount=10;
+const previewCount=11;
 let group='all';
 function showClub(expanded){
   document.querySelector('#treadmill').hidden=group!=='all' && group!=='treadmill';

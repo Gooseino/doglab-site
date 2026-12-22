@@ -35,3 +35,20 @@
   .club-album-strip{gap:10px}
   #club-photos .club-album-strip a{flex-basis:82%}
 }
+
+/* Original photographs, rendered without masks or face regeneration. */
+#club-photos .club-psychology{
+  grid-column:1/-1;min-width:0;padding:clamp(16px,2.4vw,30px);
+  border-radius:18px;border:1px solid rgba(146,204,120,.35);background:rgba(13,42,29,.68);
+  scroll-margin-top:96px;
+}
+#club-photos .club-psychology-caption{text-align:center;padding:0 0 22px}
+.club-psychology-caption h4{margin:0 0 8px;font-size:clamp(24px,3vw,34px);line-height:1.2;color:#f2ffea}
+.club-psychology-caption p{margin:0;color:#d9ebd3;line-height:1.55;font-size:clamp(15px,1.9vw,19px);font-weight:400}
+.club-psychology-caption strong{color:#e4ffb9}
+.club-psychology-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);max-width:890px;margin:auto}
+#club-photos .club-psychology-grid a{padding:0;display:block;min-width:0;border-radius:14px;overflow:hidden;background:#0d211a}
+#club-photos .club-psychology-grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center;border-radius:13px}
+@media(max-width:600px){
+  .club-psychology-grid{grid-template-columns:1fr;max-width:440px}
+}
