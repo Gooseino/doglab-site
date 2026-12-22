@@ -1,5 +1,5 @@
 (() => {
-  const box = document.querySelector('.breed-search');
+  const box = document.querySelector('.price-tools .breed-search');
   const input = box.querySelector('input');
   const clear = document.querySelector('.clear-search');
   const status = document.querySelector('#breed-status');
@@ -8,6 +8,27 @@
   const normalize = value => value.toLowerCase().replace(/ё/g,'е').replace(/гриффон/g,'грифон')
     .replace(/когти/g,'когтей').replace(/ошейники/g,'ошейник').replace(/котики/g,'кошки')
     .replace(/[^а-яa-z0-9]+/g,' ').trim();
+  const breedInput = document.querySelector('#breed-query');
+  const breedCount = document.querySelector('#breed-count');
+  const breeds = [...document.querySelectorAll('#breeds .row')].map(row => ({
+    row, name: normalize(row.querySelector('.rate-name').lastChild.textContent).replaceAll(' ', '')
+  }));
+  function filterBreeds() {
+    const query = normalize(breedInput.value);
+    const words = query.split(' ');
+    let count = 0;
+    for (const {row, name} of breeds) {
+      row.hidden = !words.every(word => name.includes(word));
+      if (!row.hidden) count++;
+    }
+    breedCount.textContent = !query ? '' : count ? 'Найдено пород: ' + count :
+      'Порода не найдена. Попробуйте часть названия.';
+  }
+  breedInput.addEventListener('input', filterBreeds);
+  window.addEventListener('pageshow', filterBreeds);
+  document.querySelector('#breed-lookup').hidden = false;
+  filterBreeds();
+
   const groups = [];
   function index(title, selector, keywords = '', layout = 'prices') {
     const entries = [...document.querySelectorAll(selector)].map(node => {
@@ -42,7 +63,11 @@
       heading.textContent = title;
       const list = document.createElement(layout === 'courses' ? 'ul' : 'div');
       list.className = layout;
-      matches.forEach(({node}) => list.append(node.cloneNode(true)));
+      matches.forEach(({node}) => {
+        const copy = node.cloneNode(true);
+        copy.hidden = false;
+        list.append(copy);
+      });
       results.append(heading,list);
       count += matches.length;
     }
