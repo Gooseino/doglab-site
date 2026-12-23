@@ -46,19 +46,18 @@
 .club-psychology-caption h4{margin:0 0 8px;font-size:clamp(24px,3vw,34px);line-height:1.2;color:#f2ffea}
 .club-psychology-caption p{margin:0;color:#d9ebd3;line-height:1.55;font-size:clamp(15px,1.9vw,19px);font-weight:400}
 .club-psychology-caption strong{color:#e4ffb9}
-.club-psychology-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,24px);max-width:890px;margin:auto}
+.club-psychology-grid{display:grid;grid-template-columns:2.05fr 1fr;gap:clamp(10px,2vw,24px);max-width:890px;margin:auto}
 #club-photos .club-psychology-grid a{padding:0;display:block;min-width:0;border-radius:14px;overflow:hidden;background:#0d211a}
 #club-photos .club-psychology-grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center;border-radius:13px}
 @media(max-width:600px){
-  .club-psychology-grid{grid-template-columns:1fr;max-width:440px}
+  .club-psychology-grid{grid-template-columns:1fr 1fr;max-width:440px}
+  .club-psychology-grid .psychology-poster{grid-area:1/1/2/-1}
 }
-.psychology-body {display:grid;grid-template-columns:1fr minmax(250px,32%);gap:clamp(16px,3vw,42px);align-items:center}
 .club-psychology-caption strong {display:inline-block;margin-top:8px;font-size:15px}
 .psychology-topics {margin:0;min-width:0}
 .psychology-topics>div {padding:12px 0;border-top:1px solid #a6d78e38}
 .psychology-topics dt {color:#dcffa5;font-weight:700;font-size:17px}
 .psychology-topics dd {color:#effbe9;margin:3px 0 0;line-height:1.4;font-size:16px}
-.psychology-body .club-psychology-grid {grid-template-columns:1fr;width:100%;max-width:350px}
 .psychology-end {display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #a6d78e38;padding-top:20px;margin-top:18px}
 .psychology-end p {margin:0;max-width:60ch;color:#effbe9}
 #club-photos .psychology-end a {display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 18px;background:#dcffa5;color:#103021;font-size:15px;font-weight:700;border-radius:26px;flex-shrink:0}
@@ -68,10 +67,13 @@
 #photo-viewer.long-caption .viewer-bottom {align-items:flex-start}
 #photo-viewer.long-caption .viewer-caption {line-height:1.45;margin:0}
 @media(max-width:760px){
-  .psychology-body {display:flex;flex-direction:column-reverse}
-  .psychology-body .club-psychology-grid {grid-template-columns:1fr 1fr;max-width:none}
   .psychology-end {display:grid}
   #photo-viewer.long-caption .viewer-bottom {flex-direction:column-reverse}
   #photo-viewer.long-caption .viewer-nav {align-self:center}
   #photo-viewer.long-caption[data-training="true"] .viewer-film {height:clamp(100px,calc(92svh - 365px),440px)}
 }
+
+.psychology-poster {grid-row:span 2;cursor:zoom-in}
+#club-photos .psychology-poster img {height:100%;object-fit:contain}
+.psychology-list {max-width:890px;margin:20px auto 0}
+.psychology-list summary {cursor:pointer;color:#dcffa5;font-weight:700;padding:10px 0}
