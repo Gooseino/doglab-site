@@ -226,7 +226,7 @@ if(viewer && typeof viewer.showModal==='function'){
     full.src=picture.href;full.alt=picture.alt;
     if(training){full.width=width;full.height=height;full.style.setProperty('--photo-ratio',width+'/'+height);}
     else{full.removeAttribute('width');full.removeAttribute('height');full.style.removeProperty('--photo-ratio');}
-    const description=picture.title||picture.alt;
+    const description=trigger.closest('#atmosphere') ? '' : (picture.title || picture.alt);
     viewer.classList.toggle('long-caption',description.length>100);
     caption.textContent=albumNumber+(description?' · '+description:'');
     longText.querySelector('summary').textContent=albumNumber+' · Как проходят занятия?';
