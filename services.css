@@ -67,10 +67,40 @@ main {overflow-x:clip}
   .first-visit {display:flex;align-items:center;gap:16px;padding:14px;margin-bottom:16px;font-size:14px}
   .first-visit strong {font-size:32px}
   #price-results .row {font-size:13px}
-  .hygiene {font-size:11px}
+
   .price-tools {display:block;position:relative}
   .clear-search {margin:4px 0 0;padding:4px 0}
 }
 
 .track-link a {color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
 .price-tools .clear-search {padding-inline:14px}
+
+.breed-toggle {display:none}
+@media(max-width:750px){
+  #breeds.preview .row:nth-child(n+6) {display:none}
+  .breed-toggle:not([hidden]) {
+    display:flex;width:100%;justify-content:center;align-items:center;gap:12px;
+    min-height:46px;margin:14px 0 18px;font-size:15px;font-weight:700;
+    color:var(--cyan);background:#10293e;border:1px solid var(--line);border-radius:14px
+  }
+  .breed-toggle::after {content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+  .breed-toggle[aria-expanded=true]::after {transform:rotate(225deg)}
+  #services .slider>.arrow {display:none}
+  #services .filters {margin:18px 0 20px}
+  #services .hygiene {font-size:14px;line-height:1.4}
+  #services .rate-meta {font-size:13px}
+  #services .row:has(.hygiene) {font-size:15px;grid-template-columns:minmax(0,1fr) auto 40px;column-gap:8px}
+  #services .row:has(.hygiene) .rate-value {max-width:none;gap:4px}
+  #services .row:has(.hygiene) .rate-value b {font-size:16px}
+  :is(h1,h2,h3,h4),.extras summary {text-wrap:balance}
+  #individual .album-head h3 {min-width:0;font-size:clamp(15px,4.5vw,18px)}
+  #individual .album-head {gap:6px}
+  #services h2 {font-size:clamp(28px,8.6vw,35px)}
+  #services :is(input,summary,button,.row) {scroll-margin-top:84px}
+  body:has(.price-tools input:focus,#breed-query:focus) header:not(:focus-within):not(.expanded) {translate:0 -105%;opacity:0;pointer-events:none}
+}
+@media(max-width:380px){
+  #services .row:has(.hygiene) {grid-template-columns:minmax(0,1fr) 40px;row-gap:6px}
+  #services .row:has(.hygiene) .rate-value {grid-column:1;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;text-align:left}
+  #services .row:has(.hygiene) .rate-book {grid-column:2;grid-row:1/3}
+}

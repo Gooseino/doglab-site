@@ -13,7 +13,6 @@ const html = document.documentElement;
 const mobile = matchMedia('(max-width:750px)');
 const chapters = document.querySelector('.chapter-nav');
 const gallery = document.querySelector('#gallery');
-const galleryHeadings = [...gallery.querySelectorAll('h2,h3,.club-filters,.case-actions,.film-count')];
 const quickBook = document.querySelector('.quick-book');
 const chapterLinks = [...chapters.querySelectorAll('a')];
 const sections = chapterLinks.map(a => document.querySelector(a.getAttribute('href')));
@@ -57,11 +56,8 @@ function updateWorld() {
   const contactsTop=contacts.getBoundingClientRect().top;
   const line=Math.min(innerHeight*.32,180);
   const box=gallery.getBoundingClientRect();
-  const coversHeading=mobile.matches && box.top<70 && box.bottom>0 && galleryHeadings.some(el=>{
-    const rect=el.getBoundingClientRect();
-    return rect.top<66 && rect.bottom>0;
-  });
-  chapters.hidden=pos[0].top>line || contactsTop<line || coversHeading;
+  // Mobile already has the main menu, which returns on upward scroll.
+  chapters.hidden=mobile.matches || pos[0].top>line || contactsTop<line;
   let active=pos[2].top<=line?2:pos[1].top<=line?1:0;
   chapterLinks.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
   chapters.dataset.world=active===2?'green':'blue';

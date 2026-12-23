@@ -180,6 +180,21 @@ const viewer=document.querySelector('#photo-viewer');
 if(viewer && typeof viewer.showModal==='function'){
   const full=viewer.querySelector('.viewer-image'),caption=viewer.querySelector('.viewer-caption'),
     close=viewer.querySelector('.viewer-close'),[back,forward]=viewer.querySelectorAll('.viewer-nav button');
+  const longText=document.createElement('details');
+  longText.className='viewer-story';
+  longText.innerHTML='<summary></summary><p></p>';
+  caption.after(longText);
+  const narrow=matchMedia('(max-width:760px)');
+  function updateCaption(){
+    const story=narrow.matches && viewer.classList.contains('long-caption');
+    caption.hidden=story;
+    longText.hidden=!story;
+    longText.open=false;
+  }
+  narrow.addEventListener('change',updateCaption);
+  longText.addEventListener('toggle',()=>{
+    if(viewer.open && !longText.hidden) viewer.scrollTop=longText.open ? viewer.scrollHeight : 0;
+  });
   let group=[],index=0,trigger=null;
   let flight;
   function fly(reverse) {
@@ -214,6 +229,10 @@ if(viewer && typeof viewer.showModal==='function'){
     const description=picture.title||picture.alt;
     viewer.classList.toggle('long-caption',description.length>100);
     caption.textContent=albumNumber+(description?' · '+description:'');
+    longText.querySelector('summary').textContent=albumNumber+' · Как проходят занятия?';
+    longText.querySelector('p').textContent=description;
+    updateCaption();
+    viewer.scrollTop=0;
     back.disabled=forward.disabled=group.length<2;
   }
   function openView(link,photos,initial,world){

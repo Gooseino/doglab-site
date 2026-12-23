@@ -13,6 +13,30 @@
   const breeds = [...document.querySelectorAll('#breeds .row')].map(row => ({
     row, name: normalize(row.querySelector('.rate-name').lastChild.textContent).replaceAll(' ', '')
   }));
+  const breedList = document.querySelector('#breeds');
+  const moreBreeds = document.createElement('button');
+  moreBreeds.type = 'button';
+  moreBreeds.className = 'breed-toggle';
+  moreBreeds.setAttribute('aria-controls', breedList.id);
+  breedList.after(moreBreeds);
+  let expanded = false;
+  function setPreview(query) {
+    breedList.classList.toggle('preview', !query && !expanded);
+    moreBreeds.hidden = !!query;
+    moreBreeds.setAttribute('aria-expanded', String(expanded));
+    moreBreeds.textContent = expanded ? 'Свернуть список' : 'Показать все ' + breeds.length + ' пород';
+  }
+  moreBreeds.addEventListener('click', () => {
+    expanded = !expanded;
+    setPreview('');
+    if (!expanded) {
+      document.querySelector('#care-list summary').focus({preventScroll:true});
+      breedInput.scrollIntoView({block:'center', behavior:'instant'});
+    } else {
+      const firstNew = breeds[5]?.row.querySelector('a');
+      firstNew?.focus({preventScroll:true});
+    }
+  });
   function filterBreeds() {
     const query = normalize(breedInput.value);
     const words = query.split(' ');
@@ -21,6 +45,7 @@
       row.hidden = !words.every(word => name.includes(word));
       if (!row.hidden) count++;
     }
+    setPreview(query);
     breedCount.textContent = !query ? '' : count ? 'Найдено пород: ' + count :
       'Порода не найдена. Попробуйте часть названия.';
   }
