@@ -79,11 +79,12 @@ galleryButtons.forEach(button=>button.addEventListener('click',()=>{
 }));
 function clubRoute(hash){
   const button=galleryButtons.find(item=>hash==='#'+item.id);
-  if(button)selectGroup(button.dataset.group);
+  if(hash==='#zoopsychology')selectGroup('training');
+  else if(button)selectGroup(button.dataset.group);
   else if(hash==='#club'||hash==='#gallery'||hash==='#treadmill')selectGroup('all');
 }
-document.querySelector('.gallery-links').addEventListener('click',event=>{
-  const link=event.target.closest('a');
+document.addEventListener('click',event=>{
+  const link=event.target.closest('.gallery-links a, a[href="#zoopsychology"]');
   if(link&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)clubRoute(link.hash);
 });
 addEventListener('hashchange',()=>clubRoute(location.hash));

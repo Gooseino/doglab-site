@@ -207,6 +207,7 @@ if(viewer && typeof viewer.showModal==='function'){
     if(training){full.width=width;full.height=height;full.style.setProperty('--photo-ratio',width+'/'+height);}
     else{full.removeAttribute('width');full.removeAttribute('height');full.style.removeProperty('--photo-ratio');}
     const description=picture.title||picture.alt;
+    viewer.classList.toggle('long-caption',description.length>100);
     caption.textContent=albumNumber+(description?' · '+description:'');
     back.disabled=forward.disabled=group.length<2;
   }
@@ -226,7 +227,8 @@ if(viewer && typeof viewer.showModal==='function'){
     album.addEventListener('click',event=>{
       const link=event.target.closest('a[href]');
       if(!link||!album.contains(link)||!link.querySelector('img')||!primaryClick(event))return;
-      const links=[...album.querySelectorAll('a[href]')].filter(a=>a.querySelector('img') && !a.closest('[hidden]'));
+      const scope=link.closest('.club-psychology-grid') || album;
+      const links=[...scope.querySelectorAll('a[href]')].filter(a=>a.querySelector('img') && !a.closest('[hidden]'));
       const i=links.indexOf(link);if(i<0)return;
       event.preventDefault();openView(link,links.map(photoFrom),i,'green');
     });

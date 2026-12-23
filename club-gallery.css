@@ -52,3 +52,26 @@
 @media(max-width:600px){
   .club-psychology-grid{grid-template-columns:1fr;max-width:440px}
 }
+.psychology-body {display:grid;grid-template-columns:1fr minmax(250px,32%);gap:clamp(16px,3vw,42px);align-items:center}
+.club-psychology-caption strong {display:inline-block;margin-top:8px;font-size:15px}
+.psychology-topics {margin:0;min-width:0}
+.psychology-topics>div {padding:12px 0;border-top:1px solid #a6d78e38}
+.psychology-topics dt {color:#dcffa5;font-weight:700;font-size:17px}
+.psychology-topics dd {color:#effbe9;margin:3px 0 0;line-height:1.4;font-size:16px}
+.psychology-body .club-psychology-grid {grid-template-columns:1fr;width:100%;max-width:350px}
+.psychology-end {display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #a6d78e38;padding-top:20px;margin-top:18px}
+.psychology-end p {margin:0;max-width:60ch;color:#effbe9}
+#club-photos .psychology-end a {display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 18px;background:#dcffa5;color:#103021;font-size:15px;font-weight:700;border-radius:26px;flex-shrink:0}
+#club-photos .psychology-end a::after {display:none}
+.programs a[href="#zoopsychology"] {color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+#photo-viewer.long-caption[data-training="true"] .viewer-film {height:clamp(100px,48svh,610px)}
+#photo-viewer.long-caption .viewer-bottom {align-items:flex-start}
+#photo-viewer.long-caption .viewer-caption {line-height:1.45;margin:0}
+@media(max-width:760px){
+  .psychology-body {display:flex;flex-direction:column-reverse}
+  .psychology-body .club-psychology-grid {grid-template-columns:1fr 1fr;max-width:none}
+  .psychology-end {display:grid}
+  #photo-viewer.long-caption .viewer-bottom {flex-direction:column-reverse}
+  #photo-viewer.long-caption .viewer-nav {align-self:center}
+  #photo-viewer.long-caption[data-training="true"] .viewer-film {height:clamp(100px,calc(92svh - 365px),440px)}
+}

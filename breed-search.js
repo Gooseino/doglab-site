@@ -47,6 +47,9 @@
 
   index('Занятия в центре', '.gallery-links a[href="#treadmill"]', 'беговые дорожки реабилитация', 'track-link');
 
+  index('Зоопсихология', '.gallery-links a[href="#zoopsychology"]',
+    [...document.querySelectorAll('.psychology-topics dt, .psychology-topics dd')].map(el => el.textContent).join(' '), 'track-link');
+
   function filter() {
     const query = normalize(input.value);
     const words = query.split(' ');
