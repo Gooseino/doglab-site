@@ -10,6 +10,11 @@ function photoFrom(link){
     sessionW:Number(link.dataset.sessionWidth)||0,sessionH:Number(link.dataset.sessionHeight)||0};
 }
 const trainingPhotos=orbitCards.map(photoFrom);
+// The same photos appear in a different order in the individual sessions album.
+const trainingTitles=new Map(trainingPhotos.map(photo=>[photo.href,photo.title]));
+document.querySelectorAll('.film a[href]').forEach(link=>{
+  if(trainingTitles.has(link.href)) link.dataset.photoTitle=trainingTitles.get(link.href);
+});
 function primaryClick(event){
   return !event.defaultPrevented && event.button===0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
 }
@@ -218,6 +223,10 @@ if(viewer && typeof viewer.showModal==='function'){
   }
   const allTraining=document.querySelector('.orbit-open');
   allTraining.hidden=false;
+  const initialPhoto=Number(new URLSearchParams(location.search).get('photo'));
+  if(location.hash==='#training' && Number.isInteger(initialPhoto) && initialPhoto>=1 && initialPhoto<=trainingPhotos.length){
+    openView(allTraining,trainingPhotos,initialPhoto-1,'blue');
+  }
   allTraining.addEventListener('click',()=>openView(allTraining,trainingPhotos,0,'blue'));
   orbitCards.forEach((link,i)=>link.addEventListener('click',event=>{
     if(!primaryClick(event))return;
