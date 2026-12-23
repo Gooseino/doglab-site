@@ -80,3 +80,18 @@
 #photo-viewer .viewer-nav:has(button:disabled + button:disabled) {display:none}
 .psychology-list {max-width:890px;margin:20px auto 0}
 .psychology-list summary {cursor:pointer;color:#dcffa5;font-weight:700;padding:10px 0}
+
+#atmosphere .film {gap:18px;scrollbar-color:#97ce89 transparent}
+#atmosphere .film a {flex:0 0 calc((100% - 54px)/4);cursor:zoom-in}
+#atmosphere .film img {width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:18px}
+#atmosphere .film a:focus-visible {outline:3px solid #dcffa5;outline-offset:-4px;border-radius:18px}
+#atmosphere .film a:first-child img {object-position:30% center}
+#atmosphere .album-head button {height:44px}
+@media(max-width:900px){
+ #atmosphere .film a {flex-basis:37%}
+}
+@media(max-width:600px){
+ #atmosphere .film a {flex-basis:min(72%,30svh)}
+ #atmosphere .album-head {gap:6px;flex-wrap:nowrap}
+ #atmosphere h3 {min-width:0;font-size:clamp(16px,4.6vw,20px)}
+}
